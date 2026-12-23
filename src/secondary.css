@@ -181,33 +181,42 @@
 .phase-case-art:has(.phase-case-image)>span{background:none;padding:20px;top:0;left:0;right:0}
 
 
-/* UX Quest — personal project: 2 × 2 portfolio and branded typography */
+/* UX Quest — artwork shared by the home and portfolio cards */
 .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.project-art.quest,.phase-case-art:has(.uxquest-mark){
-  background:radial-gradient(circle at 75% 65%,rgba(255,77,0,.16),transparent 45%),#101010;
-  color:#fff
+.project-art.quest,.phase-case .phase-case-art:has(.uxquest-mark){
+  container-type:inline-size;
+  background:
+    linear-gradient(180deg,rgba(10,3,39,.6),transparent 25%),
+    linear-gradient(90deg,rgba(12,4,40,.88),rgba(20,5,52,.56) 35%,transparent 68%),
+    #1b0a3b url('/ux-quest-city.webp') 71% 38% / cover no-repeat;
+  color:white;
+  padding:0;
 }
+.phase-case-art:has(.uxquest-mark){width:100%;grid-template-columns:1fr}
 .project-art.quest{height:280px}
+.project-art.quest:hover{filter:brightness(1.07)}
 .uxquest-mark{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:11px;width:100%;max-width:100%;padding:42px 26px;
-  text-align:center;position:relative;z-index:1
+  width:100%;padding-left:6%;display:grid;gap:2.6cqw;
+  color:white;text-align:left;text-shadow:0 2px 12px #190832;
 }
 .uxquest-mark__title{
-  font-family:Manrope,sans-serif;font-weight:800;
-  font-size:clamp(38px,5.5vw,74px);line-height:1;
-  letter-spacing:-.09em;white-space:nowrap;color:#fff
+  font:800 12.6cqw/.89 Manrope,sans-serif;
+  letter-spacing:-.07em;
 }
-.uxquest-mark__title b{color:#FF4D00;font-weight:800}
+.uxquest-mark__title b{display:block;color:#ff631e;font-weight:800}
 .uxquest-mark__subtitle{
-  font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;
-  color:#D9D2C9
+  width:min(40cqw,15em);font:500 clamp(9px,2.15cqw,13px)/1.4 'IBM Plex Mono',monospace;
+  letter-spacing:.12em;text-wrap:balance;
 }
-.project-art.quest .art-top,.project-art.quest .art-arrow{z-index:2;color:#fff}
-.phase-case-art .uxquest-mark__title{font-size:clamp(36px,5vw,65px)}
-.phase-case-art .uxquest-mark__subtitle{font-size:10px}
+.project-art.quest .art-top,.phase-case-art:has(.uxquest-mark)>span{
+  top:6%;left:6%;color:white;font-size:clamp(9px,2.4cqw,11px);
+}
+.project-art.quest .art-arrow{color:white;filter:drop-shadow(0 1px 3px #140328)}
 @media(max-width:800px){
   .project-grid{grid-template-columns:1fr}
-  .project-art.quest{height:235px}
-  .uxquest-mark__title{font-size:clamp(38px,9vw,65px)}
+  .project-art.quest{height:clamp(235px,48vw,340px)}
+}
+@container (min-width: 490px){
+  .project-art .uxquest-mark{gap:1.6cqw}
+  .project-art .uxquest-mark__title{font-size:min(11.1cqw,72px)}
 }
