@@ -179,3 +179,35 @@
 }
 .phase-case:hover .phase-case-image{transform:translate(-50%,-50%) scale(1.025)}
 .phase-case-art:has(.phase-case-image)>span{background:none;padding:20px;top:0;left:0;right:0}
+
+
+/* UX Quest — personal project: 2 × 2 portfolio and branded typography */
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.project-art.quest,.phase-case-art:has(.uxquest-mark){
+  background:radial-gradient(circle at 75% 65%,rgba(255,77,0,.16),transparent 45%),#101010;
+  color:#fff
+}
+.project-art.quest{height:280px}
+.uxquest-mark{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:11px;width:100%;max-width:100%;padding:42px 26px;
+  text-align:center;position:relative;z-index:1
+}
+.uxquest-mark__title{
+  font-family:Manrope,sans-serif;font-weight:800;
+  font-size:clamp(38px,5.5vw,74px);line-height:1;
+  letter-spacing:-.09em;white-space:nowrap;color:#fff
+}
+.uxquest-mark__title b{color:#FF4D00;font-weight:800}
+.uxquest-mark__subtitle{
+  font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;
+  color:#D9D2C9
+}
+.project-art.quest .art-top,.project-art.quest .art-arrow{z-index:2;color:#fff}
+.phase-case-art .uxquest-mark__title{font-size:clamp(36px,5vw,65px)}
+.phase-case-art .uxquest-mark__subtitle{font-size:10px}
+@media(max-width:800px){
+  .project-grid{grid-template-columns:1fr}
+  .project-art.quest{height:235px}
+  .uxquest-mark__title{font-size:clamp(38px,9vw,65px)}
+}
